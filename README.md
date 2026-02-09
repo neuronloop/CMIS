@@ -458,6 +458,31 @@ Five consistency signals:
 
 ---
 
+## Project Structure & Key Files
+
+```
+```
+CMIS/
+├── web_ui.py                # 🌐 Web interface (main entry point)
+├── pipeline.py              # CLI inference engine
+├── config.yaml              # Configuration file
+├── requirements.txt         # Python dependencies
+├── Dockerfile               # Docker container definition
+├── docker-compose.yml       # Docker Compose (one-command setup)
+├── .dockerignore            # Files excluded from Docker build
+├── SETUP.md                 # Setup instructions
+├── setup_data.py            # Download training data (optional)
+├── checkpoints/             # Pre-trained models (7 x ~60MB each)
+├── samples/                 # Test audio (7 real + 5 deepfake)
+├── models/                  # Neural network architectures
+├── utils/                   # Features, metrics, visualization
+├── scripts/                 # Training & evaluation
+├── attacks/                 # Adversarial attack generator
+└── README.md                # Full documentation
+```
+
+```
+
 ## ⚡ Quick Commands
 
 ```bash
