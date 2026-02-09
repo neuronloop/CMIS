@@ -461,7 +461,6 @@ Five consistency signals:
 ## Project Structure & Key Files
 
 ```
-```
 CMIS/
 ├── web_ui.py                # 🌐 Web interface (main entry point)
 ├── pipeline.py              # CLI inference engine
@@ -479,7 +478,6 @@ CMIS/
 ├── scripts/                 # Training & evaluation
 ├── attacks/                 # Adversarial attack generator
 └── README.md                # Full documentation
-```
 
 ```
 
