@@ -1,0 +1,95 @@
+{
+  "audio_auth": {
+    "overall": {
+      "accuracy": 0.852,
+      "precision": 1.0,
+      "recall": 0.7533333333333333,
+      "f1_score": 0.8593155893536122,
+      "true_positive_rate": 0.7533333333333333,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.24666666666666667,
+      "true_negative_rate": 1.0,
+      "auc_roc": 0.9994666666666666,
+      "eer": 0.008333333333333356,
+      "min_tdcf": 0.007933333333333332,
+      "avg_latency_ms": 70.07665634155273
+    },
+    "per_type": {
+      "voice_clone_tts": {
+        "accuracy": 0.9666666666666667,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1_score": 0.9655172413793104,
+        "true_positive_rate": 0.9333333333333333,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.06666666666666667,
+        "true_negative_rate": 1.0,
+        "auc_roc": 1.0,
+        "eer": 0.0
+      },
+      "replay_attack": {
+        "accuracy": 0.5666666666666667,
+        "precision": 1.0,
+        "recall": 0.13333333333333333,
+        "f1_score": 0.23529411764705882,
+        "true_positive_rate": 0.13333333333333333,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.8666666666666667,
+        "true_negative_rate": 1.0,
+        "auc_roc": 0.9977777777777778,
+        "eer": 0.016666666666666663
+      },
+      "hidden_audio_cmd": {
+        "accuracy": 0.9666666666666667,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1_score": 0.9655172413793104,
+        "true_positive_rate": 0.9333333333333333,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.06666666666666667,
+        "true_negative_rate": 1.0,
+        "auc_roc": 1.0,
+        "eer": 0.0
+      },
+      "codec_artifact": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "true_positive_rate": 1.0,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.0,
+        "true_negative_rate": 1.0,
+        "auc_roc": 1.0,
+        "eer": 0.0
+      },
+      "combined_attack": {
+        "accuracy": 0.8833333333333333,
+        "precision": 1.0,
+        "recall": 0.7666666666666667,
+        "f1_score": 0.8679245283018868,
+        "true_positive_rate": 0.7666666666666667,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.23333333333333334,
+        "true_negative_rate": 1.0,
+        "auc_roc": 1.0,
+        "eer": 0.0
+      }
+    },
+    "n_bonafide": 100,
+    "n_spoof": 150
+  },
+  "full_pipeline": {
+    "accuracy": 0.925,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1_score": 0.9473684210526315,
+    "true_positive_rate": 0.9,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.1,
+    "true_negative_rate": 1.0,
+    "auc_roc": 0.9992000000000001,
+    "eer": 0.016666666666666656
+  },
+  "evaluation_time_seconds": 30.493592262268066
+}

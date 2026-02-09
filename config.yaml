@@ -1,0 +1,136 @@
+# ============================================================
+# CMIS - Cross-Modal Inconsistency Shield Configuration
+# ============================================================
+
+# --- Global ---
+seed: 42
+device: "auto"  # auto | cpu | cuda | mps
+num_workers: 4
+
+# --- Audio Settings ---
+audio:
+  sample_rate: 16000
+  max_duration: 10.0       # seconds
+  n_fft: 512
+  hop_length: 160
+  n_mels: 80
+  n_mfcc: 40
+  win_length: 400
+
+# --- Visual Settings ---
+visual:
+  image_size: 224
+  face_size: 112
+  fps: 25
+  max_frames: 250          # 10s * 25fps
+
+# --- Audio Authenticity Detector ---
+audio_auth:
+  # Spectrogram LCNN path
+  lcnn:
+    input_channels: 1
+    conv_channels: [64, 96, 128, 64]
+    dropout: 0.5
+    embedding_dim: 128
+  # Raw waveform SincNet path
+  sincnet:
+    num_filters: [80, 60, 60]
+    filter_lengths: [251, 5, 5]
+    max_pool_lengths: [3, 3, 3]
+    dropout: 0.5
+    embedding_dim: 128
+  # Dual-path fusion
+  fusion_dim: 64
+  num_classes: 2
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  epochs: 50
+  batch_size: 32
+
+# --- Visual Authenticity Detector ---
+visual_auth:
+  # 3D-ResNet for face manipulation
+  resnet3d:
+    num_frames: 16
+    embedding_dim: 128
+  # Hidden text detector
+  hidden_text:
+    backbone: "resnet18"
+    embedding_dim: 64
+  fusion_dim: 64
+  num_classes: 2
+  learning_rate: 0.0001
+  epochs: 30
+  batch_size: 16
+
+# --- ASR (Conformer-based) ---
+asr:
+  vocab_size: 32             # character-level
+  d_model: 144
+  num_heads: 4
+  num_encoder_layers: 4
+  conv_kernel_size: 31
+  dropout: 0.1
+  learning_rate: 0.001
+  epochs: 50
+  batch_size: 16
+
+# --- Lip Reading ---
+lip_reading:
+  num_phonemes: 40
+  d_model: 128
+  num_heads: 4
+  num_layers: 2
+  dropout: 0.1
+  learning_rate: 0.001
+  epochs: 30
+  batch_size: 16
+
+# --- Captioning ---
+captioning:
+  vit_dim: 512
+  hidden_dim: 256
+  vocab_size: 5000
+  max_seq_length: 30
+  num_layers: 1
+  learning_rate: 0.001
+  epochs: 20
+  batch_size: 32
+
+# --- Cross-Modal Consistency Verifier ---
+consistency:
+  # Phoneme alignment via DTW
+  dtw_weight: 0.35
+  # Semantic similarity threshold
+  semantic_weight: 0.35
+  # Contradiction detection weight
+  contradiction_weight: 0.30
+  # Thresholds
+  phoneme_mismatch_threshold: 0.5
+  semantic_similarity_threshold: 0.4
+
+# --- Risk Scoring MLP ---
+fusion:
+  input_dim: 12              # 6 authenticity + 6 inconsistency features
+  hidden_dims: [64, 32]
+  dropout: 0.3
+  learning_rate: 0.001
+  focal_loss_gamma: 2.0
+  focal_loss_alpha: 0.75
+  epochs: 30
+  batch_size: 64
+
+# --- Paths ---
+paths:
+  data_root: "data/raw"
+  processed_data: "data/processed"
+  checkpoints: "checkpoints"
+  reports: "reports"
+  samples: "samples"
+
+# --- Risk Thresholds ---
+risk:
+  low: 30
+  medium: 60
+  high: 80
+  critical: 95
